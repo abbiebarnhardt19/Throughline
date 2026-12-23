@@ -1,0 +1,127 @@
+.newentry { min-height: 100vh; background: var(--paper); }
+
+.newentry__main {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 5rem;
+}
+
+.backlink {
+  font: inherit;
+  font-size: 0.85rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.backlink:hover { color: var(--accent); }
+
+.newentry__head { margin-bottom: 2rem; }
+.newentry__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  letter-spacing: -0.015em;
+}
+.newentry__sub { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.nform { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.45rem; border: 0; padding: 0; margin: 0; }
+.field__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0;
+}
+.field__opt {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-faint);
+  margin-left: 0.3rem;
+}
+
+.field__input {
+  font: inherit;
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.field__input:hover { border-color: #D6CBBC; }
+.field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(178, 74, 60, 0.12);
+}
+.field__input--area { resize: vertical; line-height: 1.55; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ---------- severity picker: the motif, made clickable ---------- */
+.sevpick__num {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  margin-left: 0.5rem;
+  vertical-align: -2px;
+}
+.sevpick__of {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+  margin-left: 0.2rem;
+}
+
+.sevpick__ticks { display: flex; gap: 4px; }
+
+.sevpick__tick {
+  flex: 1;
+  height: 38px;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 150ms ease, transform 120ms ease;
+}
+.sevpick__tick:hover { transform: scaleY(1.08); }
+.sevpick__tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sevpick__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- actions ---------- */
+.nform__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.btn--ghost {
+  background: none;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+.btn--ghost:hover:not(:disabled) { background: none; border-color: #D6CBBC; }
+
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .nform__actions { flex-direction: column-reverse; }
+  .nform__actions .btn { width: 100%; }
+}

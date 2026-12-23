@@ -1,0 +1,56 @@
+.appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.appbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+}
+.appbar__name { font-family: var(--serif); font-size: 1.3rem; }
+
+.appbar__right { display: flex; align-items: center; gap: 1rem; }
+
+.appbar__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.appbar__role {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.appbar__out {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 0.4rem 0.75rem;
+  background: none;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.appbar__out:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 520px) {
+  .appbar__who { display: none; }
+}

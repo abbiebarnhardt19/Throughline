@@ -1,0 +1,88 @@
+.entry {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--edge);     /* severity read before any text */
+  border-radius: var(--r-md);
+  padding: 1rem 1.2rem 1.1rem;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+.entry:hover {
+  box-shadow: 0 2px 10px rgba(28, 25, 23, 0.07);
+  transform: translateY(-1px);
+}
+
+.entry__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.entry__time {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.entry__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+/* delete stays quiet until the card is hovered — destructive, not primary */
+.entry__del {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--ink-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.entry:hover .entry__del,
+.entry__del:focus-visible { opacity: 1; }
+.entry__del:hover { color: var(--accent); border-color: #E8C9C3; }
+
+.entry__dur {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.entry__notes {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.entry__meds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+.pill--quiet { color: var(--ink-faint); font-style: italic; }

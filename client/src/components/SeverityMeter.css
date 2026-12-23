@@ -1,0 +1,35 @@
+.meter { display: flex; align-items: center; gap: 10px; }
+
+.meter__ticks { display: flex; gap: 3px; }
+
+.meter__tick {
+  display: block;
+  width: 6px;
+  height: 18px;
+  border-radius: 2px;
+  transition: background 180ms ease;
+}
+
+.meter--sm .meter__tick { width: 4px; height: 12px; }
+.meter--lg .meter__tick { width: 9px; height: 34px; border-radius: 3px; }
+
+/* staggered fill — hero only */
+.meter__tick.is-anim.is-on {
+  animation: tickIn 420ms cubic-bezier(.2,.8,.3,1) backwards;
+}
+
+@keyframes tickIn {
+  from { transform: scaleY(.15); opacity: 0; }
+  to   { transform: scaleY(1);   opacity: 1; }
+}
+
+.meter__label {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.meter__label span { color: var(--ink-faint); font-size: .8em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .meter__tick.is-anim.is-on { animation: none; }
+}

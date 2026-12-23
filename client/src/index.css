@@ -1,0 +1,51 @@
+/* ============================================================
+   Design tokens — warm paper + ink, deliberately not clinical.
+   The severity ramp (sage -> amber -> rust) is the signature.
+   ============================================================ */
+:root {
+  --paper:      #FAF7F2;
+  --paper-deep: #F0EAE0;
+  --card:       #FFFDFA;
+  --ink:        #1C1917;
+  --ink-soft:   #57534E;
+  --ink-faint:  #A8A29E;
+  --rule:       #E4DCD0;
+
+  --sev-low:    #6B8E7F;  /* sage  1-3 */
+  --sev-mid:    #D99B52;  /* amber 4-7 */
+  --sev-high:   #B24A3C;  /* rust  8-10 */
+
+  --accent:     #B24A3C;
+  --accent-ink: #8E3A2F;
+  --danger-bg:  #FBEEEC;
+
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Inter', -apple-system, system-ui, sans-serif;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* visible focus everywhere — required, not optional */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}

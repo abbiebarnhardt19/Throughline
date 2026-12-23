@@ -1,0 +1,144 @@
+.detail { min-height: 100vh; background: var(--paper); }
+.detail__main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+.detail__status { color: var(--ink-soft); padding: 3rem 1.25rem; text-align: center; }
+
+.detail__head { margin: 1.5rem 0 1.25rem; }
+.detail__title {
+  margin: 0 0 .25rem;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.015em;
+}
+.detail__when { margin: 0 0 1rem; color: var(--ink-faint); font-size: .85rem; }
+
+.detail__meter { display: flex; align-items: center; gap: 4px; }
+.detail__tick { flex: 1; height: 26px; border-radius: 3px; }
+.detail__sev {
+  flex: 0 0 auto; margin-left: .6rem;
+  font-family: var(--serif); font-size: 1.3rem;
+}
+.detail__sev em { font-style: normal; font-size: .8rem; color: var(--ink-faint); }
+
+.detail__notes {
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-sm);
+  padding: .9rem 1rem; line-height: 1.6; color: var(--ink-soft); font-size: .93rem;
+}
+
+/* ---------- medications ---------- */
+.meds { margin-top: 2.5rem; }
+.meds__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 1px solid var(--rule); padding-bottom: .5rem; margin-bottom: .9rem;
+}
+.meds__title {
+  margin: 0; font-size: .74rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+}
+.meds__empty { color: var(--ink-faint); font-size: .9rem; margin: .5rem 0; }
+
+.meds__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+
+.medrow {
+  display: flex; align-items: center; gap: .75rem;
+  background: var(--card); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); padding: .6rem .8rem;
+}
+.medrow__main { flex: 1; display: flex; align-items: baseline; gap: .5rem; min-width: 0; }
+.medrow__name { font-weight: 500; }
+.medrow__dose {
+  font-size: .78rem; color: var(--ink-soft);
+  background: var(--paper); border-radius: 99px; padding: .1rem .5rem;
+}
+.medrow__when { font-size: .78rem; color: var(--ink-faint); white-space: nowrap; }
+.medrow__del {
+  border: 0; background: none; cursor: pointer; font-size: 1.1rem; line-height: 1;
+  color: var(--ink-faint); padding: 0 .2rem; transition: color 150ms ease;
+}
+.medrow__del:hover { color: var(--sev-high); }
+
+.medform {
+  margin-top: .9rem; display: grid; gap: 1rem;
+  background: var(--card); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); padding: 1rem;
+}
+.medform__actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.btn--sm { padding: .45rem .9rem; font-size: .86rem; }
+
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .medrow { flex-wrap: wrap; }
+}
+
+.editform { display: grid; gap: 1rem; max-width: 34rem; margin: 1.25rem 0; }
+.editform__actions { display: flex; gap: .75rem; margin-top: .25rem; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+.medrow--edit {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr 1fr .8fr auto;
+  gap: .5rem; align-items: center;
+  background: var(--card); border: 1px solid var(--accent);
+  border-radius: var(--r-sm); padding: .6rem .75rem;
+}
+.medrow--edit input {
+  font: inherit; font-size: .88rem; padding: .3rem .45rem;
+  background: var(--paper); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); color: var(--ink); min-width: 0;
+}
+
+.medrow__actions { display: flex; gap: .4rem; }
+.btn-sm {
+  font: inherit; font-size: .78rem; padding: .28rem .6rem; cursor: pointer;
+  border: 1px solid var(--accent); border-radius: var(--r-sm);
+  background: var(--accent); color: var(--paper);
+}
+.btn-sm--ghost { background: none; color: var(--ink-soft); border-color: var(--rule); }
+.btn-sm--ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 640px) {
+  .medrow--edit { grid-template-columns: 1fr 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+}
+
+.detail__headrow {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+.detail__headactions { display: flex; gap: .4rem; flex-shrink: 0; }
+
+.detail__medshead {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: .75rem;
+}
+
+.editform, .medform { display: grid; gap: 1rem; max-width: 34rem; margin: 1.25rem 0; }
+.editform__actions { display: flex; gap: .75rem; margin-top: .25rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+.medrow--edit {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr 1fr .8fr auto;
+  gap: .5rem; align-items: center;
+  background: var(--card); border: 1px solid var(--accent);
+  border-radius: var(--r-sm); padding: .6rem .75rem;
+}
+.medrow--edit input {
+  font: inherit; font-size: .88rem; padding: .3rem .45rem; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); color: var(--ink);
+}
+
+.medrow__actions { display: flex; gap: .4rem; margin-left: auto; }
+.btn-sm {
+  font: inherit; font-size: .78rem; padding: .28rem .6rem; cursor: pointer;
+  border: 1px solid var(--accent); border-radius: var(--r-sm);
+  background: var(--accent); color: var(--paper);
+}
+.btn-sm--ghost { background: none; color: var(--ink-soft); border-color: var(--rule); }
+.btn-sm--ghost:hover { color: var(--accent); border-color: var(--accent); }
+.btn-sm--danger:hover { color: var(--sev-high); border-color: var(--sev-high); }
+
+@media (max-width: 640px) {
+  .medrow--edit { grid-template-columns: 1fr 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+}

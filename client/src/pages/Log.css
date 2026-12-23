@@ -1,0 +1,191 @@
+.log { min-height: 100vh; background: var(--paper); }
+
+.log__main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 4vw, 2rem) 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.log__intro { display: flex; flex-direction: column; gap: 0.25rem; }
+.log__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -0.015em;
+}
+.log__sub { margin: 0; color: var(--ink-faint); font-size: 0.9rem; }
+
+.log__status { margin: 0; color: var(--ink-faint); font-size: 0.9rem; }
+
+/* ---------- filters ---------- */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.filters__search { flex: 1 1 14rem; }
+.filters__search input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.filters__search input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(178, 74, 60, 0.12);
+}
+
+.filters__sev {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.filters__sev input { accent-color: var(--accent); width: 7rem; }
+
+.filters__clear {
+  font: inherit;
+  font-size: 0.82rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ---------- day groups: a hairline spine ties the days together ---------- */
+.day { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.day__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+.day__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.day__count {
+  order: 3;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.day__items { display: flex; flex-direction: column; gap: 0.7rem; }
+
+/* ---------- empty + alert ---------- */
+.empty {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 2.25rem clamp(1.25rem, 4vw, 2rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.empty--sm { padding: 1.5rem; }
+
+.empty__head {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+.empty__body {
+  margin: 0 0 0.6rem;
+  max-width: 38ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.alert {
+  background: var(--danger-bg);
+  border: 1px solid #e8c9c3;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 0.75rem 0.9rem;
+}
+.alert__msg { margin: 0 0 0.3rem; font-size: 0.87rem; color: var(--accent-ink); }
+
+/* ---------- the plus button ---------- */
+.fab {
+  position: fixed;
+  right: clamp(1rem, 4vw, 2.25rem);
+  bottom: clamp(1rem, 4vw, 2.25rem);
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  height: 56px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 500;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(28, 25, 23, 0.22);
+  transition: background 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+.fab:hover {
+  background: var(--accent);
+  box-shadow: 0 6px 22px rgba(178, 74, 60, 0.3);
+}
+.fab:active { transform: translateY(1px); }
+
+.fab__plus { font-size: 1.8rem; line-height: 1; font-weight: 300; }
+
+/* label unfurls on hover — a plus alone is ambiguous, a labelled one isn't */
+.fab__text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  font-size: 0.92rem;
+  transition: max-width 220ms ease, opacity 180ms ease, margin-left 220ms ease;
+}
+.fab:hover .fab__text,
+.fab:focus-visible .fab__text {
+  max-width: 9rem;
+  opacity: 1;
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .fab { height: 52px; padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab, .fab__text, .entry { transition: none; }
+}
